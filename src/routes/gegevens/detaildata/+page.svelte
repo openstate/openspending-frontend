@@ -1,4 +1,6 @@
 <script lang="ts">
+	import DetaildataSources from "./detaildata-sources.svelte";
+
   export let data
   
 </script>
@@ -16,31 +18,23 @@
       Omdat niet alle organisaties nog detaildata aanleveren, kun je op deze pagina zien welke organisaties dat wel al doen.
     </p>
   </div>
-  {#if data.bronnen.length === 0}
+  {#if (data.aantalBronnen === 0)}
   <div class="alert alert-info">
     Er is momenteel geen detaildata beschikbaar gesteld. Dat kan binnenkort veranderen, houd deze pagina dus in de gaten. 
     <br>Je kunt jouw gemeente natuurlijk altijd vragen of ze hun Iv3 detaildata aan OpenSpending.nl kunnen aanleveren zodat we die hier ook kunnen publiceren.
   </div>
   {:else}
-  <div class="com-sm-12 col-md-12 col-lg-9">
-    <h2>Gemeentes</h2>
-    <table class="table table-hover caption-top table-bordered">
-      <thead>
-        <tr>
-          <th scope="col">Naam</th>
-          <th scope="col">Jaren</th>
-        </tr>
-      </thead>
-      <tbody>
-        {#each data.bronnen as bron}
-        <tr>
-          <!-- <td><a href="/gegevens/${bron.SourceType}/{bron.Slug}">{bron.Source}</a></td> -->
-          <td>{bron.Source}</td>
-          <td>{@html bron.Jaren.map((jaar) => { return `<a href="/gegevens/${bron.SourceType}/details/${bron.Slug}/${jaar}">${jaar}</a>`}).join(', ')}</td>
-        </tr>
-        {/each}
-      </tbody>
-    </table>
-  </div>
+    {#if data.gemeenteBronnen.bronnen.length > 0}
+      <DetaildataSources source={data.gemeenteBronnen} />
+    {/if}
+    {#if data.provincieBronnen.bronnen.length > 0}
+      <DetaildataSources source={data.provincieBronnen} />
+    {/if}
+    {#if data.waterschapBronnen.bronnen.length > 0}
+      <DetaildataSources source={data.waterschapBronnen} />
+    {/if}
+    {#if data.gemeenschappelijkeRegelingenBronnen.bronnen.length > 0}
+      <DetaildataSources source={data.gemeenschappelijkeRegelingenBronnen} />
+    {/if}
   {/if}
 </div>
