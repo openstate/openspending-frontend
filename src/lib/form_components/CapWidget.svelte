@@ -18,4 +18,5 @@
   id="cap"
   data-cap-api-endpoint="https://capjs.openstate.eu/{capjs_site_key}"
   data-cap-i18n-initial-state="Ik ben geen robot"
+  class="d-block mb-2"
 ></cap-widget>
